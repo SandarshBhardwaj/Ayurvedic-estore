@@ -254,3 +254,290 @@
     width: 100%;
   }
 }
+/* ========================================
+   Product information sections
+======================================== */
+
+.product-section-heading {
+  max-width: 650px;
+  margin-bottom: 45px;
+}
+
+.product-benefits {
+  background: var(--color-surface);
+}
+
+.product-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.product-benefit-card {
+  padding: 28px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+
+  background: var(--color-background);
+}
+
+.product-benefit-card span {
+  display: flex;
+
+  width: 32px;
+  height: 32px;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 18px;
+
+  border-radius: 50%;
+
+  background: #e7ece2;
+
+  color: var(--color-primary);
+
+  font-weight: 600;
+}
+
+.product-benefit-card p {
+  font-size: 14px;
+  line-height: 1.65;
+
+  color: var(--color-text-muted);
+}
+
+/* Overview */
+
+.product-overview {
+  background: #f3f0e7;
+}
+
+.product-overview-grid {
+  display: grid;
+
+  grid-template-columns: 0.8fr 1.2fr;
+
+  gap: 90px;
+
+  align-items: start;
+}
+
+.product-overview-copy {
+  max-width: 650px;
+}
+
+.product-overview-copy p {
+  color: var(--color-text-muted);
+
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+/* Ingredients */
+
+.product-ingredients {
+  background: var(--color-surface);
+}
+
+.ingredient-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+.ingredient-card {
+  padding: 28px;
+
+  border-top: 1px solid var(--color-primary);
+}
+
+.ingredient-card h3 {
+  font-family: var(--font-heading);
+
+  font-size: 25px;
+
+  font-weight: 500;
+}
+
+.ingredient-card p {
+  margin-top: 10px;
+
+  color: var(--color-text-muted);
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+/* Usage */
+
+.product-usage {
+  background: #eef0e8;
+}
+
+.product-usage-grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 25px;
+}
+
+.product-usage-card,
+.product-details-card {
+  padding: 35px;
+
+  border-radius: var(--radius-medium);
+
+  background: var(--color-surface);
+}
+
+.product-usage-card .section-title {
+  margin-top: 5px;
+}
+
+.product-usage-card > p {
+  margin-top: 18px;
+
+  color: var(--color-text-muted);
+
+  font-size: 14px;
+
+  line-height: 1.8;
+}
+
+.product-details-list {
+  margin-top: 25px;
+}
+
+.product-detail-row {
+  display: grid;
+
+  grid-template-columns: 140px 1fr;
+
+  gap: 20px;
+
+  padding: 15px 0;
+
+  border-bottom: 1px solid var(--color-border);
+
+  font-size: 13px;
+}
+
+.product-detail-row:first-child {
+  padding-top: 0;
+}
+
+.product-detail-row strong {
+  font-weight: 600;
+}
+
+.product-detail-row span {
+  color: var(--color-text-muted);
+}
+
+/* FAQ */
+
+.product-faq {
+  background: var(--color-surface);
+}
+
+.product-faq-list {
+  max-width: 850px;
+}
+
+.product-faq-item {
+  border-top: 1px solid var(--color-border);
+}
+
+.product-faq-item:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.product-faq-item summary {
+  position: relative;
+
+  padding: 22px 45px 22px 0;
+
+  cursor: pointer;
+
+  list-style: none;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.product-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.product-faq-item summary::after {
+  content: "+";
+
+  position: absolute;
+
+  right: 0;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: var(--color-primary);
+
+  font-size: 22px;
+
+  font-weight: 400;
+}
+
+.product-faq-item[open] summary::after {
+  content: "−";
+}
+
+.product-faq-item p {
+  max-width: 700px;
+
+  padding: 0 0 22px;
+
+  color: var(--color-text-muted);
+
+  font-size: 13px;
+
+  line-height: 1.75;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+  .product-benefits-grid,
+  .ingredient-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-overview-grid {
+    grid-template-columns: 1fr;
+
+    gap: 35px;
+  }
+
+  .product-usage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .product-benefit-card,
+  .product-usage-card,
+  .product-details-card {
+    padding: 24px;
+  }
+
+  .product-detail-row {
+    grid-template-columns: 1fr;
+
+    gap: 5px;
+  }
+}

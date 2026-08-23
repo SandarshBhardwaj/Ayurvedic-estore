@@ -3,6 +3,7 @@ import { products } from "../../data/products";
 import "./Product.css";
 import { useCart } from "../../context/CartContext";
 import { useState } from "react";
+import RelatedProducts from "../../components/RelatedProducts/RelatedProducts";
 
 function Product() {
   const { slug } = useParams<{ slug: string }>();
@@ -131,7 +132,151 @@ function Product() {
             </div>
           </div>
         </div>
+        {product.details && (
+  <>
+    <section className="product-benefits section">
+      <div className="container">
+        <div className="product-section-heading">
+          <span className="section-eyebrow">
+            WHY IT'S THOUGHTFULLY MADE
+          </span>
+
+          <h2 className="section-title">
+            Designed for everyday wellness.
+          </h2>
+        </div>
+
+        <div className="product-benefits-grid">
+          {product.details.benefits.map((benefit) => (
+            <article
+              key={benefit}
+              className="product-benefit-card"
+            >
+              <span>✓</span>
+              <p>{benefit}</p>
+            </article>
+          ))}
+        </div>
       </div>
+    </section>
+
+    <section className="product-overview section">
+      <div className="container product-overview-grid">
+        <div>
+          <span className="section-eyebrow">
+            PRODUCT OVERVIEW
+          </span>
+
+          <h2 className="section-title">
+            More about {product.name}.
+          </h2>
+        </div>
+
+        <div className="product-overview-copy">
+          <p>
+            {product.details.longDescription}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section className="product-ingredients section">
+      <div className="container">
+        <div className="product-section-heading">
+          <span className="section-eyebrow">
+            FORMULATION
+          </span>
+
+          <h2 className="section-title">
+            What's inside.
+          </h2>
+        </div>
+
+        <div className="ingredient-grid">
+          {product.details.ingredients.map((ingredient) => (
+            <article
+              key={ingredient.name}
+              className="ingredient-card"
+            >
+              <h3>{ingredient.name}</h3>
+
+              <p>{ingredient.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section className="product-usage section">
+      <div className="container product-usage-grid">
+        <div className="product-usage-card">
+          <span className="section-eyebrow">
+            HOW TO USE
+          </span>
+
+          <h2 className="section-title">
+            Simple to incorporate.
+          </h2>
+
+          <p>
+            {product.details.howToUse}
+          </p>
+        </div>
+
+        <div className="product-details-card">
+          <span className="section-eyebrow">
+            PRODUCT DETAILS
+          </span>
+
+          <div className="product-details-list">
+            {product.details.details.map((detail) => (
+              <div
+                key={detail.label}
+                className="product-detail-row"
+              >
+                <strong>{detail.label}</strong>
+                <span>{detail.value}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section className="product-faq section">
+      <div className="container">
+        <div className="product-section-heading">
+          <span className="section-eyebrow">
+            QUESTIONS
+          </span>
+
+          <h2 className="section-title">
+            Frequently asked.
+          </h2>
+        </div>
+
+        <div className="product-faq-list">
+          {product.details.faqs.map((faq) => (
+            <details
+              key={faq.question}
+              className="product-faq-item"
+            >
+              <summary>{faq.question}</summary>
+
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </>
+)}
+      </div>
+      <RelatedProducts
+  currentProduct={product}
+  products={products}
+/>
+      
     </main>
   );
 }

@@ -1,4 +1,5 @@
-//import { ShoppingBag } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
+import { useCart } from "../../context/CartContext";
 import type { Product } from "../../data/products";
 import "./ProductCard.css";
 import { Link } from "react-router-dom";
@@ -8,6 +9,7 @@ interface ProductCardProps {
 }
 
 function ProductCard({ product }: ProductCardProps) {
+  const { addToCart } = useCart();
   const discount = product.originalPrice
     ? Math.round(
         ((product.originalPrice - product.price) /
@@ -18,34 +20,42 @@ function ProductCard({ product }: ProductCardProps) {
 
   return (
     <article className="product-card">
+  <div className="product-image-wrapper">
+    {product.badge && (
+      <span className="product-badge">{product.badge}</span>
+    )}
+
+    {discount && (
+      <span className="product-discount">
+        {discount}% OFF
+      </span>
+    )}
+
+    <Link
+      to={`/product/${product.slug}`}
+      className="product-image-link"
+    >
+      <img
+        src={product.image}
+        alt={product.name}
+        className="product-image"
+      />
+    </Link>
+
+    <button
+      type="button"
+      className="product-cart-button"
+      onClick={() => addToCart(product)}
+      aria-label={`Add ${product.name} to cart`}
+    >
+      <ShoppingBag size={19} strokeWidth={2} />
+    </button>
+  </div>
+
   <Link
     to={`/product/${product.slug}`}
     className="product-card-link"
   >
-      <div className="product-image-wrapper">
-        {product.badge && (
-          <span className="product-badge">{product.badge}</span>
-        )}
-
-        {discount && (
-          <span className="product-discount">
-            {discount}% OFF
-          </span>
-        )}
-
-        <img
-          src={product.image}
-          alt={product.name}
-          className="product-image"
-        />
-
-        <button
-          className="product-cart-button"
-          aria-label={`Add ${product.name} to cart`}
-        >
-          {/*<ShoppingBag size={18} />*/}
-        </button>
-      </div>
 
       <div className="product-information">
         <span className="product-category">

@@ -1,5 +1,5 @@
 import "./Hero.css";
-
+import { Link } from "react-router-dom";
 function Hero() {
   return (
     <section className="hero">
@@ -21,13 +21,13 @@ function Hero() {
           </p>
 
           <div className="hero-actions">
-            <a href="/shop" className="hero-primary-button">
+            <Link to="/shop" className="hero-primary-button">
               Shop Now
-            </a>
+            </Link>
 
-            <a href="/about" className="hero-secondary-button">
+            <Link to="/about" className="hero-secondary-button">
               Our Story
-            </a>
+            </Link>
           </div>
         </div>
 

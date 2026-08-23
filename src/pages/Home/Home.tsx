@@ -11,7 +11,8 @@ function Home() {
     <>
       <Hero />
 
-      <ProductGrid products={products} />
+      <ProductGrid products={products.filter((product) => product.featured)} 
+         title="Featured Products"/>
 
       <StorySection />
 

@@ -43,17 +43,25 @@ html {
 
 body {
   font-family: var(--font-primary);
-  background-color: var(--color-background);
+  background: var(--color-background);
   color: var(--color-text);
+
   line-height: 1.6;
- 
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
+
 h1,
 h2,
 h3,
 h4 {
+  margin: 0;
+
   font-family: var(--font-heading);
   font-weight: 500;
+
+  text-wrap: balance;
 }
 
 p {
@@ -84,23 +92,29 @@ img {
 /* Reusable layout */
 
 .container {
-  width: min(100% - 40px, var(--container-width));
+  width: min(
+    calc(100% - 48px),
+    var(--container-width)
+  );
+
   margin-inline: auto;
 }
 
 .section {
-  padding: 80px 0;
+  padding: 96px 0;
 }
-
 /* Mobile */
 
 @media (max-width: 768px) {
   .container {
-    width: min(100% - 24px, var(--container-width));
+    width: min(
+      calc(100% - 32px),
+      var(--container-width)
+    );
   }
 
   .section {
-    padding: 56px 0;
+    padding: 68px 0;
   }
 }
 .shop-header {
@@ -112,4 +126,105 @@ img {
   margin-top: 15px;
   color: var(--color-text-muted);
   font-size: 15px;
+}
+:root {
+  /* ================================
+     Brand colors
+  ================================= */
+
+  --color-primary: #355c3a;
+  --color-primary-dark: #27452c;
+  --color-primary-light: #e8eee7;
+
+  --color-accent: #c99a4b;
+
+  /* ================================
+     Backgrounds
+  ================================= */
+
+  --color-background: #f8f7f2;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f0e9;
+
+  /* ================================
+     Text
+  ================================= */
+
+  --color-text: #202820;
+  --color-text-muted: #697169;
+  --color-text-light: #8b928b;
+
+  /* ================================
+     Borders
+  ================================= */
+
+  --color-border: #e1e3dc;
+  --color-border-dark: #ccd0c7;
+
+  /* ================================
+     Typography
+  ================================= */
+
+  --font-primary: "Inter", sans-serif;
+  --font-heading: "Playfair Display", serif;
+
+  /* ================================
+     Layout
+  ================================= */
+
+  --container-width: 1200px;
+
+  /* ================================
+     Radius
+  ================================= */
+
+  --radius-small: 6px;
+  --radius-medium: 12px;
+  --radius-large: 20px;
+
+  /* ================================
+     Shadows
+  ================================= */
+
+  --shadow-small:
+    0 2px 8px rgba(28, 40, 30, 0.05);
+
+  --shadow-medium:
+    0 10px 30px rgba(28, 40, 30, 0.08);
+
+  /* ================================
+     Motion
+  ================================= */
+
+  --transition-fast: 180ms ease;
+  --transition-medium: 280ms ease;
+}
+.section-eyebrow {
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: var(--color-primary);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+
+  font-size: clamp(36px, 4vw, 54px);
+
+  font-weight: 500;
+
+  line-height: 1.08;
+
+  letter-spacing: -0.025em;
+}
+
+.section-title span {
+  color: var(--color-primary);
 }
