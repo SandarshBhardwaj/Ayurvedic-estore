@@ -1,0 +1,42 @@
+.trust-section {
+  background: var(--color-surface);
+}
+
+.trust-section-header {
+  max-width: 650px;
+  margin: 0 auto 55px;
+
+  text-align: center;
+}
+
+.trust-section-header .section-eyebrow {
+  margin-bottom: 12px;
+}
+
+.trust-section-header .section-title span {
+  display: block;
+
+  color: var(--color-primary);
+}
+
+.trust-points-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 35px;
+}
+
+@media (max-width: 900px) {
+  .trust-points-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    row-gap: 45px;
+  }
+}
+
+@media (max-width: 550px) {
+  .trust-points-grid {
+    grid-template-columns: 1fr;
+  }
+}

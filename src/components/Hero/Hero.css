@@ -1,0 +1,228 @@
+.hero {
+  background: #f3f0e7;
+  overflow: hidden;
+}
+
+.hero-container {
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 70px;
+}
+
+/* ================================
+   Content
+================================ */
+
+.hero-content {
+  max-width: 560px;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  margin-bottom: 18px;
+
+  color: var(--color-primary);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  letter-spacing: 0.18em;
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+
+  font-size: clamp(48px, 5vw, 74px);
+  font-weight: 500;
+
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+
+  color: var(--color-text);
+}
+
+.hero-title span {
+  display: block;
+  color: var(--color-primary);
+}
+
+.hero-description {
+  max-width: 500px;
+
+  margin-top: 24px;
+
+  font-size: 17px;
+  line-height: 1.75;
+
+  color: var(--color-text-muted);
+}
+
+/* ================================
+   Buttons
+================================ */
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  margin-top: 34px;
+}
+
+.hero-primary-button,
+.hero-secondary-button {
+  min-width: 135px;
+
+  padding: 13px 24px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: var(--radius-small);
+
+  font-size: 14px;
+  font-weight: 500;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.hero-primary-button {
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+
+  color: white;
+}
+
+.hero-primary-button:hover {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+
+  transform: translateY(-2px);
+}
+
+.hero-secondary-button {
+  border: 1px solid var(--color-primary);
+
+  color: var(--color-primary);
+}
+
+.hero-secondary-button:hover {
+  background: var(--color-primary);
+
+  color: white;
+
+  transform: translateY(-2px);
+}
+
+/* ================================
+   Image
+================================ */
+
+.hero-visual {
+  height: 520px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  border-radius: var(--radius-large);
+
+  box-shadow: var(--shadow-medium);
+}
+/* ================================
+   Tablet
+================================ */
+
+@media (max-width: 900px) {
+  .hero-container {
+    min-height: 570px;
+
+    gap: 40px;
+  }
+
+  .hero-visual {
+    height: 430px;
+  }
+
+  .hero-title {
+    font-size: 50px;
+  }
+}
+
+/* ================================
+   Mobile
+================================ */
+
+@media (max-width: 768px) {
+  .hero-container {
+    min-height: auto;
+
+    grid-template-columns: 1fr;
+
+    gap: 40px;
+
+    padding-top: 60px;
+    padding-bottom: 30px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-title {
+    font-size: clamp(42px, 13vw, 58px);
+  }
+
+  .hero-description {
+    margin-top: 20px;
+
+    font-size: 15px;
+  }
+
+  .hero-actions {
+    margin-top: 28px;
+  }
+
+  .hero-visual {
+    height: 380px;
+  }
+}
+
+/* ================================
+   Small phones
+================================ */
+
+@media (max-width: 480px) {
+  .hero-container {
+    padding-top: 45px;
+  }
+
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hero-primary-button,
+  .hero-secondary-button {
+    width: 100%;
+  }
+
+  .hero-visual {
+    height: 320px;
+  }
+}

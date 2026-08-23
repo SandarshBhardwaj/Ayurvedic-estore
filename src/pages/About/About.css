@@ -1,0 +1,189 @@
+.about-page {
+  background: var(--color-background);
+}
+
+.about-hero {
+  padding: 110px 0 100px;
+
+  background: #f3f0e7;
+
+  text-align: center;
+}
+
+.about-hero-title {
+  max-width: 800px;
+
+  margin: 15px auto 0;
+
+  font-family: var(--font-heading);
+
+  font-size: clamp(48px, 7vw, 82px);
+
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.about-hero-title span {
+  display: block;
+
+  color: var(--color-primary);
+}
+
+.about-hero-description {
+  max-width: 580px;
+
+  margin: 25px auto 0;
+
+  color: var(--color-text-muted);
+
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Story */
+
+.about-story {
+  background: var(--color-surface);
+}
+
+.about-story-grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 90px;
+
+  align-items: center;
+}
+
+.about-story-image {
+  overflow: hidden;
+
+  aspect-ratio: 4 / 5;
+
+  border-radius: var(--radius-large);
+}
+
+.about-story-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.about-story-content {
+  max-width: 520px;
+}
+
+.about-story-content .section-title span {
+  display: block;
+
+  color: var(--color-primary);
+}
+
+.about-story-content p {
+  margin-top: 18px;
+
+  color: var(--color-text-muted);
+
+  font-size: 15px;
+
+  line-height: 1.8;
+}
+
+.about-link {
+  display: inline-block;
+
+  margin-top: 30px;
+
+  padding-bottom: 4px;
+
+  border-bottom: 1px solid var(--color-primary);
+
+  color: var(--color-primary);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Values */
+
+.about-values {
+  background: #eef0e8;
+}
+
+.about-values-header {
+  max-width: 650px;
+
+  margin-bottom: 50px;
+}
+
+.about-values-header .section-title span {
+  display: block;
+
+  color: var(--color-primary);
+}
+
+.about-values-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 25px;
+}
+
+.about-value {
+  padding: 30px;
+
+  border-top: 1px solid rgba(49, 92, 58, 0.25);
+}
+
+.about-value > span {
+  color: var(--color-primary);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  letter-spacing: 0.12em;
+}
+
+.about-value h3 {
+  margin-top: 14px;
+
+  font-family: var(--font-heading);
+
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.about-value p {
+  margin-top: 10px;
+
+  color: var(--color-text-muted);
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+  .about-hero {
+    padding: 75px 0;
+  }
+
+  .about-story-grid {
+    grid-template-columns: 1fr;
+
+    gap: 45px;
+  }
+
+  .about-story-content {
+    max-width: none;
+  }
+
+  .about-values-grid {
+    grid-template-columns: 1fr;
+  }
+}

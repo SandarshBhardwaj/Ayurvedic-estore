@@ -1,0 +1,263 @@
+.site-header {
+  position: relative;
+  z-index: 100;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.announcement-bar {
+  background: var(--color-primary);
+  color: white;
+  text-align: center;
+  padding: 8px 16px;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+}
+
+.announcement-bar p {
+  margin: 0;
+}
+
+.header-main {
+  background: var(--color-surface);
+}
+
+.header-container {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* Logo */
+
+.site-logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.logo-main {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.logo-subtitle {
+  margin-top: 5px;
+  font-size: 8px;
+  letter-spacing: 0.22em;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* Desktop navigation */
+
+.desktop-navigation {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-left: auto;
+}
+
+.desktop-navigation a,
+.dropdown-button {
+  position: relative;
+  border: none;
+  background: none;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.desktop-navigation a:hover,
+.dropdown-button:hover {
+  color: var(--color-primary);
+}
+
+.dropdown-button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+/* Dropdown */
+
+.nav-dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 20px);
+  left: -20px;
+  min-width: 220px;
+  padding: 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-medium);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-5px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s ease;
+}
+
+.nav-dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px;
+  font-size: 13px;
+}
+
+.dropdown-menu a:hover {
+  background: var(--color-background);
+}
+
+/* Header actions */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.header-actions button,
+.mobile-menu-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.header-actions button:hover {
+  color: var(--color-primary);
+}
+
+.cart-button {
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -9px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: white;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile */
+
+.mobile-menu-button {
+  display: none;
+}
+
+.mobile-navigation {
+  display: none;
+}
+
+/* Tablet / mobile */
+
+@media (max-width: 900px) {
+  .desktop-navigation {
+    gap: 18px;
+  }
+
+  .header-container {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-container {
+    height: 70px;
+  }
+
+  .mobile-menu-button {
+    display: flex;
+  }
+
+  .desktop-navigation {
+    display: none;
+  }
+
+  .site-logo {
+    margin-right: auto;
+  }
+
+  .logo-main {
+    font-size: 22px;
+  }
+
+  .header-actions {
+    gap: 14px;
+  }
+
+  .mobile-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    background: var(--color-surface);
+    border-top: 1px solid transparent;
+    transition:
+      max-height 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .mobile-navigation.open {
+    max-height: 400px;
+    border-top-color: var(--color-border);
+  }
+
+  .mobile-navigation a {
+    padding: 17px 24px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 15px;
+  }
+
+  .mobile-navigation a:hover {
+    background: var(--color-background);
+    color: var(--color-primary);
+  }
+
+  .announcement-bar {
+    font-size: 11px;
+  }
+}
+.dropdown-view-all {
+  font-weight: 600;
+  color: var(--color-primary) !important;
+}
+
+.dropdown-divider {
+  height: 1px;
+  margin: 6px 0;
+  background: var(--color-border);
+}
